@@ -1,0 +1,12 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+body { @apply bg-cream font-sans text-dark antialiased; font-size: 16px; line-height: 1.6; }
+:focus-visible { outline: 3px solid #C8893B; outline-offset: 2px; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-coffee px-5 py-2.5 font-semibold text-white transition hover:bg-dark disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-o { @apply inline-flex items-center justify-center gap-1 rounded-xl border-2 border-coffee/70 px-4 py-1.5 text-sm font-semibold text-coffee transition hover:bg-coffee hover:text-white disabled:opacity-50; }
+  .inp { @apply w-full rounded-xl border-2 border-beige bg-white px-3 py-2.5 outline-none transition focus:border-coffee; }
+  .card { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-beige/50; }
+}
+.pop, .fade { animation: pop .18s ease-out both } @keyframes pop { from { opacity: 0; transform: scale(.96) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }
