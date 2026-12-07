@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'; import { Link } from 'react-router-dom';
 import api, { money, errMsg, asset } from '../services/api'; import { useApp } from '../context/AppContext.jsx';
 
-const TONE = { Coffee: ['#EBD9C4', '☕', 'Coffee'], Tea: ['#DCE6CF', '🍵', 'Tea'], 'Milk Tea': ['#F0DCCF', '🧋', 'Milk Tea'], Smoothies: ['#F6D9D4', '🥤', 'Smoothies'],
+const TONE = { Coffee: ['#EBD9C4', '☕', 'Coffee'], Tea: ['#DCE6CF', '🍵', 'Tea'], 'Milk Tea': ['#F0DCCF', '🥛', 'Milk Tea'], Smoothies: ['#F6D9D4', '🥤', 'Smoothies'],
   'Fresh Juice': ['#F8E2B4', '🍊', 'Fresh Juice'], Bakery: ['#F3E1B5', '🥐', 'Bakery'], 'Food & Snacks': ['#E8DCCB', '🍔', 'Food & Snacks'], Desserts: ['#E9D3D3', '🍫', 'Desserts'] };
 export const Art = ({ p, h = 'h-40' }) => { const [bg, emoji] = TONE[p.category] || ['#EADFD0', '🍽️'];
   return p.image_url ? <img src={asset(p.image_url)} alt={p.name} className={`${h} w-full object-cover`} /> : <div className={`${h} grid w-full place-items-center text-6xl`} style={{ background: bg }} role="img" aria-label={p.name}>{emoji}</div>; };
